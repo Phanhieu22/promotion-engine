@@ -21,3 +21,32 @@ body {
 .bg-cream {
   background-color: var(--cream);
 }
+
+.json-editor-highlight {
+  @apply pointer-events-none whitespace-pre-wrap rounded-2xl border border-slate-200 bg-slate-950/90 p-4 font-mono text-xs leading-6 text-slate-200;
+  min-height: 12rem;
+}
+
+.json-editor-input {
+  @apply absolute inset-0 h-full w-full resize-none rounded-2xl border border-transparent bg-transparent p-4 font-mono text-xs leading-6 text-transparent caret-amber-400 outline-none;
+}
+
+.json-editor-error {
+  @apply border-rose-500/70;
+}
+
+.json-key {
+  color: #7dd3fc;
+}
+
+.json-string {
+  color: #a7f3d0;
+}
+
+.json-number {
+  color: #fbbf24;
+}
+
+.json-literal {
+  color: #c4b5fd;
+}

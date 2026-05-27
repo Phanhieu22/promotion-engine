@@ -21,17 +21,19 @@ export type OrderFormData = z.infer<typeof orderFormSchema>;
 
 interface OrderBuilderProps {
   onSubmit: (data: OrderCalculateRequest) => void;
+  onApplyCoupon: (data: OrderCalculateRequest) => void;
   isLoading: boolean;
   couponError?: string | null;
 }
 
-export function OrderBuilder({ onSubmit, isLoading, couponError }: OrderBuilderProps) {
+export function OrderBuilder({ onSubmit, onApplyCoupon, isLoading, couponError }: OrderBuilderProps) {
   const {
     register,
     control,
     handleSubmit,
     watch,
     setValue,
+    getValues,
     formState: { errors, isValid },
   } = useForm<OrderFormData>({
     resolver: zodResolver(orderFormSchema),
@@ -45,6 +47,10 @@ export function OrderBuilder({ onSubmit, isLoading, couponError }: OrderBuilderP
 
   const { fields, append, remove } = useFieldArray({ control, name: 'items' });
   const couponCode = watch('couponCode') ?? '';
+  const applyCoupon = () => {
+    const data = getValues();
+    onApplyCoupon({ ...data, couponCode: data.couponCode || undefined });
+  };
 
   return (
     <form
@@ -92,7 +98,7 @@ export function OrderBuilder({ onSubmit, isLoading, couponError }: OrderBuilderP
         <CouponInput
           value={couponCode}
           onChange={(value) => setValue('couponCode', value, { shouldDirty: true })}
-          onApply={() => setValue('couponCode', couponCode, { shouldDirty: true })}
+          onApply={applyCoupon}
           error={couponError}
         />
       </section>

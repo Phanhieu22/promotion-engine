@@ -1,6 +1,7 @@
 import { Link, Route, Routes } from 'react-router-dom';
 import OrderPage from './pages/OrderPage';
 import PromotionsPage from './pages/PromotionsPage';
+import AdminPromotionsPage from './pages/AdminPromotionsPage';
 
 function App() {
   return (
@@ -21,6 +22,9 @@ function App() {
             <Link to="/promotions" className="text-slate-600 hover:text-slate-900">
               Promotions
             </Link>
+            <Link to="/admin/promotions" className="text-slate-600 hover:text-slate-900">
+              Admin
+            </Link>
           </div>
         </nav>
       </header>
@@ -28,6 +32,7 @@ function App() {
         <Routes>
           <Route path="/" element={<OrderPage />} />
           <Route path="/promotions" element={<PromotionsPage />} />
+          <Route path="/admin/promotions" element={<AdminPromotionsPage />} />
         </Routes>
       </main>
     </div>

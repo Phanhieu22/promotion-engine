@@ -22,16 +22,21 @@ public class PromotionService {
     }
 
     public List<Promotion> getActivePromotions() {
-        return promotionRepository.findByIsActiveTrue();
+        return promotionRepository.findByIsActiveTrueAndDeletedAtIsNull();
     }
 
     public List<PromotionDto> getAllPromotions() {
-        return promotionRepository.findAll().stream().map(this::toDto).toList();
+        return promotionRepository.findByIsActiveTrueAndDeletedAtIsNull().stream()
+                .map(this::toDto)
+                .toList();
     }
 
     public PromotionDto getPromotion(Long id) {
         Promotion promotion = promotionRepository.findById(id)
                 .orElseThrow(() -> new PromotionNotFoundException("Promotion " + id + " not found"));
+        if (promotion.getDeletedAt() != null || !promotion.isActive()) {
+            throw new PromotionNotFoundException("Promotion " + id + " not found");
+        }
         return toDto(promotion);
     }
 
